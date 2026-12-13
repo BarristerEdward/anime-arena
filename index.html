@@ -11,18 +11,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Anime Arena home">ANIME <b>ARENA</b></a>
+    <a class="logo" href="#top" aria-label="Anime Arena home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14L16 30 4 23V9z" fill="#7900FF"/><path d="M16 8 10 22h3l1-3h4l1 3h3zM15 16l1-3 1 3z" fill="#fff" fill-rule="evenodd"/></svg>
+      ANIME <b>ARENA</b>
+    </a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav" aria-label="Main">
       <a href="#matchup">Matchups</a>
       <a href="#battles">Battles</a>
       <a href="#news">News</a>
+      <a href="#play">Play</a>
+      <a href="#community">Community</a>
       <a href="#leaderboard">Leaderboards</a>
       <span class="auth">
         <button class="btn ghost sm" data-soon="Accounts">Log in</button>
@@ -36,9 +41,18 @@
   </div>
 </header>
 
+<div class="strip" aria-label="Live now">
+  <div class="wrap">
+    <span><i class="dot"></i><b>Live debate:</b> Character A vs Character B</span>
+    <span><b>Today's vote:</b> Character C vs Character D</span>
+    <span><b>Next battle:</b> Saturday</span>
+    <span><b>Monthly prize:</b> $10 airtime for 1st place</span>
+  </div>
+</div>
+
 <main id="top">
 
-  <!-- HERO + TODAY'S MATCHUP -->
+  <!-- HERO -->
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
@@ -47,6 +61,11 @@
         <div class="cta">
           <a class="btn" href="#matchup">Vote now</a>
           <a class="btn ghost" href="#battles">Watch the battles</a>
+        </div>
+        <div class="stats">
+          <div><b>1v1</b>Judged debates</div>
+          <div><b>Daily</b>New matchup</div>
+          <div><b>$15</b>Monthly airtime prizes</div>
         </div>
       </div>
 
@@ -66,40 +85,105 @@
     </div>
   </div>
 
-  <!-- FEATURED BATTLE -->
+  <!-- BATTLES -->
   <section id="battles">
     <div class="wrap">
       <div class="head">
-        <div><h2>Featured battle</h2><p>Two fans argue for their characters in a timed debate. The official verdict comes from the judge. Community votes are kept separate.</p></div>
+        <div><h2>1v1 Battles</h2><p>Two fans argue for their characters in a timed debate. The official verdict comes from the judge. Community votes are kept separate.</p></div>
         <span class="sample">Sample data</span>
       </div>
-      <a class="card pad" href="#battles" data-soon="Battle pages">
-        <div class="b-head"><span class="status live">Live</span><small>20 min format</small></div>
-        <div class="b-vs">Character A <i>vs</i> Character B</div>
-        <p>Opening arguments are in. Rebuttals are open.</p>
-        <div class="rounds"><span class="done">Opening</span><span class="done">Rebuttal</span><span>Closing</span><span>Verdict</span></div>
-      </a>
-      <div class="cta" style="margin-top:24px"><button class="btn" data-soon="Battle applications">Apply to debate</button></div>
+      <div class="grid bgrid">
+        <a class="card pad" href="#battles" data-soon="Battle pages">
+          <div class="b-head"><span class="status live">Live</span><small>20 min format</small></div>
+          <div class="b-vs">Character A <i>vs</i> Character B</div>
+          <p>Opening arguments are in. Rebuttals are open.</p>
+          <div class="rounds"><span class="done">Opening</span><span class="done">Rebuttal</span><span>Closing</span><span>Verdict</span></div>
+        </a>
+        <a class="card pad" href="#battles" data-soon="Battle pages">
+          <div class="b-head"><span class="status">Upcoming</span><small>10 min format</small></div>
+          <div class="b-vs">Character C <i>vs</i> Character D</div>
+          <p>Both contestants confirmed. Debate starts Saturday.</p>
+          <div class="rounds"><span>Opening</span><span>Rebuttal</span><span>Closing</span><span>Verdict</span></div>
+        </a>
+        <a class="card pad" href="#battles" data-soon="Battle pages">
+          <div class="b-head"><span class="status">Completed</span><small>Verdict posted</small></div>
+          <div class="b-vs">Character E <i>vs</i> Character F</div>
+          <p>Read both sides and the judge's explanation.</p>
+          <div class="rounds"><span class="done">Opening</span><span class="done">Rebuttal</span><span class="done">Closing</span><span class="done">Verdict</span></div>
+        </a>
+      </div>
+      <div class="how">
+        <div><b>Apply</b>Pick the character you will defend.</div>
+        <div><b>Get selected</b>Two contestants are chosen and accept.</div>
+        <div><b>Debate</b>Opening, rebuttal and closing, on the clock.</div>
+        <div><b>Verdict</b>The judge publishes the winner and why.</div>
+      </div>
+      <div class="cta" style="margin-top:28px"><button class="btn" data-soon="Battle applications">Apply to debate</button></div>
     </div>
   </section>
 
   <!-- NEWS -->
-  <section id="news" style="padding-top:0">
+  <section id="news">
     <div class="wrap">
       <div class="head">
-        <div><h2>Latest anime news</h2><p>Original write-ups on releases, seasons and studio announcements, with sources credited.</p></div>
+        <div><h2>Anime news</h2><p>Original write-ups on releases, seasons and studio announcements, with sources credited.</p></div>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="grid news">
+        <a class="card feat" href="#news" data-soon="News articles">
+          <div class="art"></div>
+          <div class="pad"><span class="tag">Seasonal</span><h3>Featured article headline goes here</h3><p>A short summary of the featured story, written by the Anime Arena team.</p><div class="meta"><span>Anime Arena Editorial</span><span>4 min read</span></div></div>
+        </a>
+        <a class="card small" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Announcements</span><h3>Article headline goes here</h3><p>A short summary in one line.</p></div></a>
+        <a class="card small" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Manga</span><h3>Article headline goes here</h3><p>A short summary in one line.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play">
+    <div class="wrap">
+      <div class="head"><div><h2>Play and compete</h2><p>More ways to earn Arena Points beyond debates. These arrive in upcoming updates.</p></div></div>
+      <div class="grid g3">
+        <div class="card pad"><span class="soon">Coming soon</span><h3 style="margin-top:14px">Quizzes</h3><p>Trivia, guess the character and timed knowledge tests with a weekly challenge.</p></div>
+        <div class="card pad"><span class="soon">Coming soon</span><h3 style="margin-top:14px">Tournaments</h3><p>Character brackets decided round by round by community votes.</p>
+          <div class="bracket" aria-hidden="true"><div><span>Char A</span><span>Char B</span></div><div><span class="w">Char A</span></div><div><span class="w">Champion</span></div></div>
+        </div>
+        <div class="card pad"><span class="soon">Coming soon</span><h3 style="margin-top:14px">Rankings</h3><p>Strongest characters, best villains and best fights, voted by the community.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>Community</h2><p>Active polls, today's challenge and what fans are arguing about.</p></div>
         <span class="sample">Sample data</span>
       </div>
       <div class="grid g3">
-        <a class="card" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Seasonal</span><h3>Article headline goes here</h3><p>A short summary of the article in one or two lines.</p></div></a>
-        <a class="card" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Announcements</span><h3>Article headline goes here</h3><p>A short summary of the article in one or two lines.</p></div></a>
-        <a class="card" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Manga</span><h3>Article headline goes here</h3><p>A short summary of the article in one or two lines.</p></div></a>
+        <div class="card pad"><span class="tag">Active poll</span><h3>Poll question goes here</h3>
+          <ul class="poll">
+            <li><span>Option A</span><i style="--w:38%"></i><b>38%</b></li>
+            <li><span>Option B</span><i style="--w:34%"></i><b>34%</b></li>
+            <li><span>Option C</span><i style="--w:28%"></i><b>28%</b></li>
+          </ul>
+          <button class="btn ghost sm" data-soon="Polls">Vote in poll</button>
+        </div>
+        <div class="card pad"><span class="tag">Daily challenge</span><h3>Guess the character from 3 clues</h3><p>Solve today's challenge to earn Arena Points. One attempt per day.</p><div class="meta"><span>+10 AP</span><span>Resets daily</span></div><button class="btn ghost sm" style="margin-top:16px" data-soon="Challenges">Play challenge</button></div>
+        <div class="card pad"><span class="tag">Trending discussions</span>
+          <ul class="topics">
+            <li><a href="#community" data-soon="Discussions">Discussion title goes here</a><small>42 replies</small></li>
+            <li><a href="#community" data-soon="Discussions">Discussion title goes here</a><small>31 replies</small></li>
+            <li><a href="#community" data-soon="Discussions">Discussion title goes here</a><small>27 replies</small></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- LEADERBOARD + REWARDS -->
-  <section id="leaderboard" style="padding-top:0">
+  <section id="leaderboard">
     <div class="wrap">
       <div class="head">
         <div><h2>Leaderboards and rewards</h2><p>Arena Points come from debates, votes and quizzes. Standings reset each month and the top two win airtime.</p></div>
@@ -126,10 +210,24 @@
     </div>
   </section>
 
+  <!-- CALL TO ACTION -->
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="band">
+        <div><h2>Think your character wins?</h2><p>Join the Arena, vote daily and apply to debate in the next battle.</p></div>
+        <button class="btn" data-soon="Accounts">Create your account</button>
+      </div>
+    </div>
+  </section>
+
   <div class="ad-slot" data-slot="home-footer-banner"></div>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="#top" style="margin-bottom:12px">ANIME
+      <div><a class="logo" href="#top" style="margin-bottom:12px">ANIME <b>ARENA</b></a><p>Vote, debate and follow anime news with fans worldwide.</p></div>
+      <div><h4>Arena</h4><a href="#matchup">Matchups</a><a href="#battles">Battles</a><a href="#play">Play</a></div>
+      <div><h4>Discover</h4><a href="#news">News</a><a href="#community">Community</a><a href="#leaderboard">Leaderboards</a></div>
+      <div><h4>Info</h4><a href="#top" data-soon="This page">About</a><a href="#top" data-soon="This page">Rules</a><a href="#top" data-soon="This page">Privacy</a><a href="#top" data-soon="This page">Contact</a></div>
+    </div>
