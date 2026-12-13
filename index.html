@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Arena | Anime news, character battles and daily votes</title>
+<meta name="description" content="Vote in daily anime matchups, follow 1v1 character debates, read anime news and climb the monthly leaderboard on Anime Arena.">
+<meta property="og:title" content="Anime Arena">
+<meta property="og:description" content="Pick a side. Vote in matchups, watch debates, win monthly rewards.">
+<meta name="theme-color" content="#090711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Anime Arena home">ANIME <b>ARENA</b></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#matchup">Matchups</a>
+      <a href="#battles">Battles</a>
+      <a href="#news">News</a>
+      <a href="#leaderboard">Leaderboards</a>
+      <span class="auth">
+        <button class="btn ghost sm" data-soon="Accounts">Log in</button>
+        <button class="btn sm" data-soon="Accounts">Sign up</button>
+      </span>
+    </nav>
+    <span class="auth">
+      <button class="btn ghost sm" data-soon="Accounts">Log in</button>
+      <button class="btn sm" data-soon="Accounts">Sign up</button>
+    </span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO + TODAY'S MATCHUP -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Pick a side. <em>Settle it</em> in the Arena.</h1>
+        <p class="lede">Daily character votes, timed 1v1 debates judged by a real judge, anime news and a monthly leaderboard with prizes.</p>
+        <div class="cta">
+          <a class="btn" href="#matchup">Vote now</a>
+          <a class="btn ghost" href="#battles">Watch the battles</a>
+        </div>
+      </div>
+
+      <div class="vs-wrap" id="matchup">
+        <div class="vs">
+          <div class="vs-top"><span>Daily matchup &middot; resets in <b id="clock">--:--:--</b></span><span class="sample">Preview</span></div>
+          <div class="duel">
+            <button class="side" data-i="0" aria-label="Vote Character A"><span class="mono">A</span><b>Character A</b><small>Series name</small><span class="pct" id="p0"></span></button>
+            <div class="vs-mid">VS</div>
+            <button class="side" data-i="1" aria-label="Vote Character B"><span class="mono">B</span><b>Character B</b><small>Series name</small><span class="pct" id="p1"></span></button>
+          </div>
+          <div class="meter" role="img" aria-label="Vote split"><i id="m0"></i><i id="m1"></i></div>
+          <div class="vs-foot"><span id="total">Tap a character to vote</span><span>One vote per account</span></div>
+          <p class="hint" id="hint">Preview only. Votes are saved once accounts are connected.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED BATTLE -->
+  <section id="battles">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>Featured battle</h2><p>Two fans argue for their characters in a timed debate. The official verdict comes from the judge. Community votes are kept separate.</p></div>
+        <span class="sample">Sample data</span>
+      </div>
+      <a class="card pad" href="#battles" data-soon="Battle pages">
+        <div class="b-head"><span class="status live">Live</span><small>20 min format</small></div>
+        <div class="b-vs">Character A <i>vs</i> Character B</div>
+        <p>Opening arguments are in. Rebuttals are open.</p>
+        <div class="rounds"><span class="done">Opening</span><span class="done">Rebuttal</span><span>Closing</span><span>Verdict</span></div>
+      </a>
+      <div class="cta" style="margin-top:24px"><button class="btn" data-soon="Battle applications">Apply to debate</button></div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>Latest anime news</h2><p>Original write-ups on releases, seasons and studio announcements, with sources credited.</p></div>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="grid g3">
+        <a class="card" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Seasonal</span><h3>Article headline goes here</h3><p>A short summary of the article in one or two lines.</p></div></a>
+        <a class="card" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Announcements</span><h3>Article headline goes here</h3><p>A short summary of the article in one or two lines.</p></div></a>
+        <a class="card" href="#news" data-soon="News articles"><div class="art"></div><div class="pad"><span class="tag">Manga</span><h3>Article headline goes here</h3><p>A short summary of the article in one or two lines.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD + REWARDS -->
+  <section id="leaderboard" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>Leaderboards and rewards</h2><p>Arena Points come from debates, votes and quizzes. Standings reset each month and the top two win airtime.</p></div>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="lb">
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-t="0">Top Debaters</button>
+            <button role="tab" aria-selected="false" data-t="1">Top Fans</button>
+            <button role="tab" aria-selected="false" data-t="2">Quiz Champions</button>
+          </div>
+          <table>
+            <thead><tr><th>Rank</th><th>Member</th><th>AP</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="prize"><div><small>1st place this month</small><br><b>$10</b></div><span>Airtime</span></div>
+          <div class="prize"><div><small>2nd place this month</small><br><b>$5</b></div><span>Airtime</span></div>
+          <p class="fine">Arena Points have no cash value. Rewards can be withdrawn for cheating, multiple accounts or vote manipulation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-slot="home-footer-banner"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top" style="margin-bottom:12px">ANIME
